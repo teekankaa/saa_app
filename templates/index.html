@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8">
+  <title>Sää Helsingissä</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; margin-top: 40px; }
+    h1 { color: #0077cc; }
+    img { max-width: 90%; height: auto; margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <h1>Sää Helsingissä</h1>
+  <p><b>Aika:</b> {{ timestamp }}</p>
+  <p><b>Lämpötila:</b> {{ temp }} °C</p>
+  <p><b>Kuvaus:</b> {{ desc }}</p>
+  {% if plot %}
+    <img src="data:image/png;base64,{{ plot }}" alt="Kuvaaja">
+  {% else %}
+    <p>Ei vielä dataa kuvaajaa varten.</p>
+  {% endif %}
+</body>
+</html>
